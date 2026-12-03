@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0B;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+  }
+
+  /* Subtle dark studio micro-grid pattern matching the reference canvas */
+  .studio-grid-bg {
+    background-color: #0A0A0B;
+    background-image:
+      radial-gradient(ellipse 60% 30% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 75%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 680px, 32px 32px, 32px 32px;
+    background-repeat: no-repeat, repeat, repeat;
+  }
+
+  .studio-card {
+    background: linear-gradient(180deg, rgba(24, 25, 29, 0.92) 0%, rgba(18, 19, 22, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
